@@ -190,3 +190,10 @@ ol.steps{margin:0;padding:0}
 .seo h2{font-size:clamp(22px,2.4vw,28px);margin-bottom:12px}
 .seo p{color:var(--ink2);font-size:16px}
 .seo a{color:var(--sea-d)}
+.wk-lead{color:var(--ink2);margin:14px 0 6px;max-width:56ch}
+.wk{list-style:none;margin:14px 0 24px;padding:0;display:grid;gap:10px}
+.wk li{position:relative;padding-left:30px}
+.wk li::before{content:"";position:absolute;left:0;top:6px;width:18px;height:18px;border-radius:50%;background:var(--coral)}
+.wk li::after{content:"";position:absolute;left:6px;top:10px;width:5px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.hero>img{object-position:center 30%}
+@media(max-width:900px){.hero .wrap{padding-top:min(70vw,320px)}.hero>img{object-position:58% 8%;height:auto;aspect-ratio:auto;bottom:auto}.hero{background:#2f4a4f}}
