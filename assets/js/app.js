@@ -51,12 +51,12 @@ document.addEventListener("click", e => { const x = e.target.closest(".lang butt
 
 /* cards */
 const tourCard = x => `<article class="card" data-area="${x.area}">
-  <div class="ph-i"><img src="${img(x.img)}" alt="" loading="lazy" width="800" height="600"><span class="tag">${esc(t(area(x.area)))}</span></div>
+  <div class="ph-i"><img src="${img(x.img)}" alt="${esc(t(x.name))}" loading="lazy" width="800" height="600"><span class="tag">${esc(t(area(x.area)))}</span></div>
   <div class="bd"><h3>${esc(t(x.name))}</h3><div class="meta">${esc(t(x.dur))} · ${b("Hotel transfer", "รับ-ส่งโรงแรม")}</div>
   <ul>${t(x.hi).map(h => `<li>${esc(h)}</li>`).join("")}</ul>
   <div class="ft">${priceHTML(x.price)}<button class="btn co sm" type="button" data-book="tour:${x.id}">${b("Book", "จอง")}</button></div></div></article>`;
 const pkgCard = x => `<article class="card pkg">
-  <div class="ph-i"><img src="${img(x.img)}" alt="" loading="lazy" width="800" height="600"><span class="tag">${esc(t(x.len))}</span></div>
+  <div class="ph-i"><img src="${img(x.img)}" alt="${esc(t(x.name))}" loading="lazy" width="800" height="600"><span class="tag">${esc(t(x.len))}</span></div>
   <div class="bd"><h3>${esc(t(x.name))}</h3>
   <ol class="days">${t(x.days).map((d, i) => `<li><b>${b("Day", "วันที่")} ${i + 1}</b>${esc(d)}</li>`).join("")}</ol>
   <div class="meta">${b("Hotel: your choice — we can quote with or without", "โรงแรม: เลือกได้ เสนอราคาแบบรวมหรือไม่รวมที่พักก็ได้")}</div>
@@ -73,7 +73,7 @@ function render() {
       el.innerHTML = list.map(tourCard).join("");
     }
     if (k === "packages") el.innerHTML = D.packages.slice(0, +el.dataset.max || 99).map(pkgCard).join("");
-    if (k === "areas") el.innerHTML = D.areas.map(a => `<a class="area" href="tours.html#${a.id}"><img src="${img(a.img)}" alt="" loading="lazy"><span class="tx"><b>${esc(t(a))}</b>${esc(t(a.blurb))}<em>${(n => `${n} ${b(n === 1 ? "tour" : "tours", "ทัวร์")}`)(D.tours.filter(x => x.area === a.id).length)}</em></span></a>`).join("");
+    if (k === "areas") el.innerHTML = D.areas.map(a => `<a class="area" href="tours.html#${a.id}"><img src="${img(a.img)}" alt="${esc(t(a))}" loading="lazy"><span class="tx"><b>${esc(t(a))}</b>${esc(t(a.blurb))}<em>${(n => `${n} ${b(n === 1 ? "tour" : "tours", "ทัวร์")}`)(D.tours.filter(x => x.area === a.id).length)}</em></span></a>`).join("");
     if (k === "routes") el.innerHTML = D.routes.map(r => `<li><span>${esc(t(r))}</span>${r.note ? `<em>${esc(r.note)}</em>` : ""}</li>`).join("");
     if (k === "vehicles") el.innerHTML = D.vehicles.map(v => `<li><b>${esc(t(v))}</b><span>${esc(v.pax)} ${b("seats", "ที่นั่ง")}</span></li>`).join("");
   });

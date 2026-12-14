@@ -5,7 +5,7 @@ window.T365 = {
     company: "THAI 365 CO., LTD.",
     phone: "+66 81 719 9504",
     whatsapp: "66817199504",
-    email: "info@pahholiday.com",
+    email: "booking@thai-365.com",
     address: { en: "48/188 Moo 5, Kathu, Phuket 83120, Thailand", th: "48/188 หมู่ 5 ต.กะทู้ อ.กะทู้ จ.ภูเก็ต 83120" },
     map: "https://www.google.com/maps/search/?api=1&query=48%2F188+Moo+5+Kathu+Phuket+83120"
   },
