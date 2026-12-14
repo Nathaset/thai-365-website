@@ -13,9 +13,9 @@ window.T365 = {
   areas: [
     { id: "phuket", img: "phuket", en: "Phuket", th: "ภูเก็ต",
       blurb: { en: "Island hops, beaches and the old town", th: "เที่ยวเกาะ ชายหาด และเมืองเก่า" } },
-    { id: "phangnga", img: "phangnga-bay", en: "Phang Nga", th: "พังงา",
+    { id: "phangnga", img: "phangnga", en: "Phang Nga", th: "พังงา",
       blurb: { en: "James Bond Island, sea caves, Similan", th: "เกาะเจมส์บอนด์ ถ้ำทะเล สิมิลัน" } },
-    { id: "krabi", img: "railay", en: "Krabi", th: "กระบี่",
+    { id: "krabi", img: "krabi", en: "Krabi", th: "กระบี่",
       blurb: { en: "Limestone cliffs and the 4 Islands", th: "หน้าผาหินปูนและทะเลสี่เกาะ" } }
   ],
 
@@ -40,7 +40,7 @@ window.T365 = {
       dur: { en: "Full day", th: "เต็มวัน" },
       hi: { en: ["Poda Island", "Chicken Island", "Tup sandbar", "Phra Nang Cave Beach"],
             th: ["เกาะปอดะ", "เกาะไก่", "ทะเลแหวก เกาะทับ", "หาดถ้ำพระนาง"] } },
-    { id: "hong", area: "krabi", img: "krabi", price: null,
+    { id: "hong", area: "krabi", img: "hong", price: null,
       name: { en: "Hong Islands by speedboat", th: "หมู่เกาะห้อง โดยเรือสปีดโบ๊ท" },
       dur: { en: "Full day", th: "เต็มวัน" },
       hi: { en: ["Hong Lagoon", "Lading Island", "Pakbia Island", "Snorkelling", "Lunch"],
