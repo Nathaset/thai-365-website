@@ -51,10 +51,10 @@ document.addEventListener("click", e => { const x = e.target.closest(".lang butt
 
 /* cards */
 const tourCard = x => `<article class="card" data-area="${x.area}">
-  <div class="ph-i"><img src="${img(x.img)}" alt="${esc(t(x.name))}" loading="lazy" width="800" height="600"><span class="tag">${esc(t(area(x.area)))}</span></div>
-  <div class="bd"><h3>${esc(t(x.name))}</h3><div class="meta">${esc(t(x.dur))} · ${b("Hotel transfer", "รับ-ส่งโรงแรม")}</div>
+  <a class="ph-i" href="tour-${x.id}.html"><img src="${img(x.img)}" alt="${esc(t(x.name))}" loading="lazy" width="800" height="600"><span class="tag">${esc(t(area(x.area)))}</span></a>
+  <div class="bd"><h3><a href="tour-${x.id}.html">${esc(t(x.name))}</a></h3><div class="meta">${esc(t(x.dur))} · ${b("Hotel transfer", "รับ-ส่งโรงแรม")}</div>
   <ul>${t(x.hi).map(h => `<li>${esc(h)}</li>`).join("")}</ul>
-  <div class="ft">${priceHTML(x.price)}<button class="btn co sm" type="button" data-book="tour:${x.id}">${b("Book", "จอง")}</button></div></div></article>`;
+  <div class="ft">${priceHTML(x.price)}<span class="cta2"><a class="btn ln sm" href="tour-${x.id}.html">${b("Details", "รายละเอียด")}</a><button class="btn co sm" type="button" data-book="tour:${x.id}">${b("Book", "จอง")}</button></span></div></div></article>`;
 const pkgCard = x => `<article class="card pkg">
   <div class="ph-i"><img src="${img(x.img)}" alt="${esc(t(x.name))}" loading="lazy" width="800" height="600"><span class="tag">${esc(t(x.len))}</span></div>
   <div class="bd"><h3>${esc(t(x.name))}</h3>
@@ -77,6 +77,10 @@ function render() {
     if (k === "routes") el.innerHTML = D.routes.map(r => `<li><span>${esc(t(r))}</span>${r.note ? `<em>${esc(r.note)}</em>` : ""}</li>`).join("");
     if (k === "vehicles") el.innerHTML = D.vehicles.map(v => `<li><b>${esc(t(v))}</b><span>${esc(v.pax)} ${b("seats", "ที่นั่ง")}</span></li>`).join("");
   });
+  const baht = v => v ? "฿" + Number(v).toLocaleString() : b("Ask us", "สอบถาม");
+  document.querySelectorAll("[data-price]").forEach(el => { const x = D.tours.find(y => y.id === el.dataset.price); if (x) el.innerHTML = x.price ? b("from ", "เริ่มต้น ") + baht(x.price) : baht(); });
+  document.querySelectorAll("[data-price-ad]").forEach(el => { const x = D.tours.find(y => y.id === el.dataset.priceAd); if (x) el.innerHTML = baht(x.adult ?? x.price); });
+  document.querySelectorAll("[data-price-ch]").forEach(el => { const x = D.tours.find(y => y.id === el.dataset.priceCh); if (x) el.innerHTML = baht(x.child); });
   document.querySelectorAll(".chips[data-filter] button").forEach(x => x.setAttribute("aria-pressed", (x.dataset.f || "") === (area(filter) ? filter : "")));
   fillItems();
   const qs = document.querySelector("#qb select");
