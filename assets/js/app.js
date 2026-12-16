@@ -152,7 +152,7 @@ F.addEventListener("submit", async e => {
   $("bkLang").value = L;
   const btn = F.querySelector("[type=submit]"); btn.disabled = true;
   try {
-    const r = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(new FormData(F)).toString() });
+    const r = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: (() => { const q = new URLSearchParams(new FormData(F)); q.set("item", $("bkItem").selectedOptions[0]?.textContent || q.get("item")); q.set("kind", $("bkKind").selectedOptions[0]?.textContent || q.get("kind")); return q.toString(); })() });
     if (!r.ok) throw new Error(r.status);
     F.hidden = true; $("bkOk").hidden = false; F.reset(); fillItems("");
   } catch (err) {
